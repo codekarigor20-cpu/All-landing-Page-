@@ -63,7 +63,7 @@ function OrangePillButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="bg-[#ff5a10] hover:bg-[#e64d09] active:scale-[0.98] text-white font-bold text-sm sm:text-[15px] px-8 py-2.5 rounded-full shadow-xs transition-all cursor-pointer whitespace-nowrap min-h-[42px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5a10]"
+      className="font-headline bg-[#ff5a10] hover:bg-[#e64d09] active:scale-[0.98] text-white font-bold text-sm sm:text-[15px] px-8 py-2.5 rounded-none shadow-xs transition-all cursor-pointer whitespace-nowrap min-h-[42px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5a10]"
     >
       অর্ডার করুন
     </button>
@@ -232,7 +232,7 @@ export default function LandingPageThree({ onBack }: LandingPageThreeProps) {
             <button
               type="button"
               onClick={scrollToOrderForm}
-              className="mt-6 border border-white/90 text-white hover:bg-white hover:text-[#ff5a10] font-bold text-xs sm:text-sm px-6 py-2 rounded-full transition-colors cursor-pointer min-h-[38px]"
+              className="font-headline mt-6 border border-white/90 text-white hover:bg-white hover:text-[#ff5a10] font-bold text-xs sm:text-sm px-6 py-2 rounded-none transition-colors cursor-pointer min-h-[38px]"
             >
               অর্ডার করুন
             </button>
@@ -250,7 +250,7 @@ export default function LandingPageThree({ onBack }: LandingPageThreeProps) {
             href="https://wa.me/8801700000000"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-[#ff5a10] hover:bg-[#e64d09] text-white font-bold text-sm px-7 py-2.5 rounded-full shadow-xs transition-colors min-h-[42px]"
+            className="inline-flex items-center justify-center gap-2 bg-[#ff5a10] hover:bg-[#e64d09] text-white font-bold text-sm px-7 py-2.5 rounded-none shadow-xs transition-colors min-h-[42px]"
           >
             <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>মেসেজ করুন</span>
@@ -277,7 +277,7 @@ export default function LandingPageThree({ onBack }: LandingPageThreeProps) {
             type="button"
             onClick={() => setLightboxImg(null)}
             aria-label="Close image preview"
-            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+            className="absolute top-4 right-4 w-9 h-9 rounded-none bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

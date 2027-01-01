@@ -1,13 +1,22 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Minus, Plus, AlertCircle } from 'lucide-react';
 
+export interface OrderFormOnePackage {
+  id: string;
+  label: string;
+  price: number;
+  regularPrice?: number;
+  badge?: string;
+}
+
 interface OrderFormOneProps {
   productName?: string;
   productPrice?: number;
   productImage?: string;
-  variant?: 'charcoal' | 'coral' | 'emerald';
+  variant?: 'charcoal' | 'coral' | 'emerald' | 'rosewood' | 'brassGold';
   sectionId?: string;
   headerTitle?: string;
+  packages?: OrderFormOnePackage[];
 }
 
 interface FormValues {
@@ -40,6 +49,7 @@ export default function OrderFormOne({
   variant = 'charcoal',
   sectionId = 'order-form',
   headerTitle = 'অর্ডার করতে নিচের ফর্মটি পূরণ করুন',
+  packages,
 }: OrderFormOneProps) {
   const theme =
     variant === 'coral'
@@ -70,20 +80,50 @@ export default function OrderFormOne({
             noteBg: 'bg-[#e8f7ee]',
             noteText: 'text-[#0a5229]',
           }
-        : {
-            outerBg: 'bg-[#f7f7f7]',
-            cardBorder:
-              'border border-[#374144]/30 rounded-[4px] bg-white shadow-[0_6px_22px_rgba(0,0,0,0.08)]',
-            headerBg: 'bg-[#374144]',
-            headerText: 'text-white',
-            checkText: 'text-[#29a3e3]',
-            totalText: 'text-[#dc2626]',
-            btn: 'bg-[#ffc400] hover:bg-[#eab308] text-[#1a1a1a] focus-visible:outline-[#374144]',
-            focus: 'focus-visible:ring-[#ffc400]/60 focus-visible:border-[#374144]',
-            radio: 'accent-[#374144]',
-            noteBg: 'bg-[#e6e9eb]',
-            noteText: 'text-[#374144]',
-          };
+        : variant === 'rosewood'
+          ? {
+              outerBg: 'bg-[#fdf8f6]',
+              cardBorder:
+                'border border-[#881337]/35 rounded-[6px] bg-white shadow-[0_6px_22px_rgba(136,19,55,0.08)]',
+              headerBg: 'bg-[#881337]',
+              headerText: 'text-white',
+              checkText: 'text-[#9f1239]',
+              totalText: 'text-[#9f1239]',
+              btn: 'bg-[#9f1239] hover:bg-[#881337] text-white focus-visible:outline-[#881337]',
+              focus: 'focus-visible:ring-[#9f1239]/30 focus-visible:border-[#881337]',
+              radio: 'accent-[#881337]',
+              noteBg: 'bg-[#fdf2f4]',
+              noteText: 'text-[#6d142f]',
+            }
+          : variant === 'brassGold'
+            ? {
+                outerBg: 'bg-[#fffbeb]',
+                cardBorder:
+                  'border-2 border-[#b45309]/45 rounded-[5px] bg-white shadow-[0_8px_24px_rgba(180,83,9,0.10)]',
+                headerBg: 'bg-[#b45309]',
+                headerText: 'text-white',
+                checkText: 'text-[#047857]',
+                totalText: 'text-[#b45309]',
+                btn: 'bg-[#047857] hover:bg-[#065f46] text-white focus-visible:outline-[#047857]',
+                focus: 'focus-visible:ring-[#b45309]/35 focus-visible:border-[#b45309]',
+                radio: 'accent-[#b45309]',
+                noteBg: 'bg-[#fef3c7]/65',
+                noteText: 'text-[#78350f]',
+              }
+            : {
+              outerBg: 'bg-[#f7f7f7]',
+              cardBorder:
+                'border border-[#374144]/30 rounded-[4px] bg-white shadow-[0_6px_22px_rgba(0,0,0,0.08)]',
+              headerBg: 'bg-[#374144]',
+              headerText: 'text-white',
+              checkText: 'text-[#29a3e3]',
+              totalText: 'text-[#dc2626]',
+              btn: 'bg-[#ffc400] hover:bg-[#eab308] text-[#1a1a1a] focus-visible:outline-[#374144]',
+              focus: 'focus-visible:ring-[#ffc400]/60 focus-visible:border-[#374144]',
+              radio: 'accent-[#374144]',
+              noteBg: 'bg-[#e6e9eb]',
+              noteText: 'text-[#374144]',
+            };
   const [form, setForm] = useState<FormValues>({
     name: '',
     address: '',
@@ -94,8 +134,16 @@ export default function OrderFormOne({
   const [paymentMethod, setPaymentMethod] = useState<'cod'>('cod');
   const [imageError, setImageError] = useState<boolean>(false);
   const [submittedOrder, setSubmittedOrder] = useState<SubmittedOrder | null>(null);
+  const [selectedPkgId, setSelectedPkgId] = useState<string>(packages?.[0]?.id ?? '');
 
-  const subtotal = productPrice * quantity;
+  const activePackage =
+    packages && packages.length > 0
+      ? packages.find((p) => p.id === selectedPkgId) ?? packages[0]
+      : null;
+  const activeProductName = activePackage ? activePackage.label : productName;
+  const activeUnitPrice = activePackage ? activePackage.price : productPrice;
+
+  const subtotal = activeUnitPrice * quantity;
   const total = subtotal;
 
   const handleFieldChange = (field: keyof FormValues, value: string) => {
@@ -146,6 +194,9 @@ export default function OrderFormOne({
     setForm({ name: '', address: '', phone: '' });
     setQuantity(1);
     setErrors({});
+    if (packages && packages.length > 0) {
+      setSelectedPkgId(packages[0].id);
+    }
   };
 
   return (
@@ -158,7 +209,7 @@ export default function OrderFormOne({
         className={`w-full max-w-[960px] ${theme.cardBorder} overflow-hidden`}
       >
         <div className={`w-full ${theme.headerBg} px-4 py-3 sm:py-3.5 text-center`}>
-          <h2 className={`font-bn text-[20px] sm:text-[26px] font-bold leading-snug ${theme.headerText} tracking-normal`}>
+          <h2 className={`font-headline text-[20px] sm:text-[26px] font-bold leading-snug ${theme.headerText} tracking-normal`}>
             {headerTitle}
           </h2>
         </div>
@@ -202,7 +253,7 @@ export default function OrderFormOne({
                 <div className="flex justify-between gap-4">
                   <dt className="text-[#555555] font-bn">পণ্য</dt>
                   <dd className="text-[#1f1f1f] font-medium font-bn text-right">
-                    {productName}{' '}
+                    {activeProductName}{' '}
                     <span className="font-sans tabular-nums">
                       × {submittedOrder.quantity}
                     </span>
@@ -229,7 +280,7 @@ export default function OrderFormOne({
               <button
                 type="button"
                 onClick={handleNewOrder}
-                className={`mt-6 w-full sm:w-auto px-7 py-2.5 min-h-[44px] ${theme.btn} text-[15px] font-bold font-bn rounded-[3px] shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer whitespace-nowrap`}
+                className={`mt-6 w-full sm:w-auto px-7 py-2.5 min-h-[44px] ${theme.btn} text-[15px] font-bold font-bn rounded-none shadow-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer whitespace-nowrap`}
               >
                 নতুন অর্ডার করুন
               </button>
@@ -241,6 +292,52 @@ export default function OrderFormOne({
             noValidate
             className="p-5 sm:p-8 md:px-9 md:py-8"
           >
+            {packages && packages.length > 0 && (
+              <div className="mb-7 pb-6 border-b border-dashed border-[#cfcfcf]">
+                <h3 className="font-bn text-[16px] font-bold text-[#222222] mb-3">
+                  প্যাকেজ বেছে নিন (কম্বো অফার)
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {packages.map((pkg) => {
+                    const isSelected = activePackage?.id === pkg.id;
+                    return (
+                      <button
+                        key={pkg.id}
+                        type="button"
+                        onClick={() => setSelectedPkgId(pkg.id)}
+                        className={`text-left p-3.5 rounded-none border-2 transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                          isSelected
+                            ? `${theme.noteBg} border-[#1f2937] shadow-xs`
+                            : 'bg-[#fafafa] border-[#dcdcdc] hover:border-[#9ca3af]'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          {pkg.badge && (
+                            <span className={`inline-block text-[11px] font-bold font-bn ${theme.totalText} mb-0.5`}>
+                              {pkg.badge}
+                            </span>
+                          )}
+                          <p className="font-bn text-[14.5px] font-bold text-[#1f1f1f] leading-snug">
+                            {pkg.label}
+                          </p>
+                        </div>
+                        <div className="text-right shrink-0 tabular-nums">
+                          {pkg.regularPrice && (
+                            <span className="block text-[11px] text-[#767676] line-through">
+                              ৳{pkg.regularPrice}
+                            </span>
+                          )}
+                          <span className={`block text-[15px] font-bold ${theme.totalText}`}>
+                            ৳{pkg.price}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-[1.08fr_0.92fr] gap-8 md:gap-12 items-start">
               {/* Billing Details */}
               <div>
@@ -392,19 +489,19 @@ export default function OrderFormOne({
                         {!imageError ? (
                           <img
                             src={productImage}
-                            alt={productName}
+                            alt={activeProductName}
                             referrerPolicy="no-referrer"
                             onError={() => setImageError(true)}
                             className="w-full h-full object-cover"
                           />
                         ) : (
                           <div className="w-full h-full bg-[#e4d5cc] flex items-center justify-center text-[10px] font-bn text-[#5c311f] text-center leading-tight">
-                            মধু
+                            পণ্য
                           </div>
                         )}
                       </div>
                       <span className="font-bn text-[14px] font-medium text-[#333333] leading-snug">
-                        {productName}
+                        {activeProductName}
                       </span>
                     </div>
 
@@ -420,7 +517,7 @@ export default function OrderFormOne({
                             setQuantity((q) => Math.max(1, q - 1))
                           }
                           disabled={quantity <= 1}
-                          className="w-5 h-5 inline-flex items-center justify-center rounded-[2px] text-[#555555] hover:bg-[#e5e7eb] hover:text-[#111111] disabled:opacity-35 disabled:hover:bg-transparent transition-colors focus-visible:outline-2 focus-visible:outline-[#374144] cursor-pointer disabled:cursor-default"
+                          className="w-5 h-5 inline-flex items-center justify-center rounded-none text-[#555555] hover:bg-[#e5e7eb] hover:text-[#111111] disabled:opacity-35 disabled:hover:bg-transparent transition-colors focus-visible:outline-2 focus-visible:outline-[#374144] cursor-pointer disabled:cursor-default"
                         >
                           <Minus className="w-3 h-3" aria-hidden="true" />
                         </button>
@@ -433,7 +530,7 @@ export default function OrderFormOne({
                           onClick={() =>
                             setQuantity((q) => Math.min(20, q + 1))
                           }
-                          className="w-5 h-5 inline-flex items-center justify-center rounded-[2px] text-[#555555] hover:bg-[#e5e7eb] hover:text-[#111111] transition-colors focus-visible:outline-2 focus-visible:outline-[#374144] cursor-pointer"
+                          className="w-5 h-5 inline-flex items-center justify-center rounded-none text-[#555555] hover:bg-[#e5e7eb] hover:text-[#111111] transition-colors focus-visible:outline-2 focus-visible:outline-[#374144] cursor-pointer"
                         >
                           <Plus className="w-3 h-3" aria-hidden="true" />
                         </button>
@@ -484,7 +581,7 @@ export default function OrderFormOne({
 
                 <button
                   type="submit"
-                  className={`mt-4 w-full min-h-[46px] ${theme.btn} active:scale-[0.99] font-bn text-[16px] font-bold px-5 py-3 rounded-[3px] shadow-xs transition-all focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer whitespace-nowrap`}
+                  className={`mt-4 w-full min-h-[46px] ${theme.btn} active:scale-[0.99] font-headline text-[16px] font-bold px-5 py-3 rounded-none shadow-xs transition-all focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer whitespace-nowrap`}
                 >
                   অর্ডার কনফার্ম করুন{' '}
                   <span className="font-sans tabular-nums">

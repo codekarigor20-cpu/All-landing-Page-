@@ -151,7 +151,7 @@ export default function OrderFormTwo({
                 className="w-11 h-11 text-[#ff5a10] mx-auto mb-3"
                 aria-hidden="true"
               />
-              <h2 className="font-bn text-[22px] font-bold text-[#1f2937]">
+              <h2 className="font-headline text-[22px] font-bold text-[#1f2937]">
                 আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে
               </h2>
               <p className="text-[14px] text-[#525866] mt-1.5 font-bn">
@@ -228,7 +228,7 @@ export default function OrderFormTwo({
               <button
                 type="button"
                 onClick={handleNewOrder}
-                className="mt-6 w-full sm:w-auto px-7 py-2.5 min-h-[44px] bg-[#ff5a10] hover:bg-[#e64d09] text-white text-[15px] font-semibold font-bn rounded-[6px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5a10] cursor-pointer whitespace-nowrap"
+                className="mt-6 w-full sm:w-auto px-7 py-2.5 min-h-[44px] bg-[#ff5a10] hover:bg-[#e64d09] text-white text-[15px] font-semibold font-bn rounded-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5a10] cursor-pointer whitespace-nowrap"
               >
                 নতুন অর্ডার করুন
               </button>
@@ -457,7 +457,7 @@ export default function OrderFormTwo({
 
                   <button
                     type="submit"
-                    className="mt-5 w-full min-h-[48px] bg-[#ff5a10] hover:bg-[#e64d09] active:scale-[0.99] text-white font-bn text-[16px] font-bold px-6 py-3 rounded-[5px] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5a10] cursor-pointer whitespace-nowrap"
+                    className="mt-5 w-full min-h-[48px] bg-[#ff5a10] hover:bg-[#e64d09] active:scale-[0.99] text-white font-headline text-[16px] font-bold px-6 py-3 rounded-none transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff5a10] cursor-pointer whitespace-nowrap"
                   >
                     অর্ডার কনফার্ম করুন{' '}
                     <span className="font-sans tabular-nums">
@@ -505,7 +505,7 @@ export default function OrderFormTwo({
                             aria-label="Decrease quantity"
                             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                             disabled={quantity <= 1}
-                            className="w-4 h-4 inline-flex items-center justify-center rounded-[2px] border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f3f4f6] disabled:opacity-35 transition-colors cursor-pointer disabled:cursor-default"
+                            className="w-4 h-4 inline-flex items-center justify-center rounded-none border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f3f4f6] disabled:opacity-35 transition-colors cursor-pointer disabled:cursor-default"
                           >
                             <Minus className="w-2.5 h-2.5" aria-hidden="true" />
                           </button>
@@ -514,7 +514,7 @@ export default function OrderFormTwo({
                             type="button"
                             aria-label="Increase quantity"
                             onClick={() => setQuantity((q) => Math.min(20, q + 1))}
-                            className="w-4 h-4 inline-flex items-center justify-center rounded-[2px] border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f3f4f6] transition-colors cursor-pointer"
+                            className="w-4 h-4 inline-flex items-center justify-center rounded-none border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f3f4f6] transition-colors cursor-pointer"
                           >
                             <Plus className="w-2.5 h-2.5" aria-hidden="true" />
                           </button>

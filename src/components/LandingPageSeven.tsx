@@ -64,7 +64,7 @@ export default function LandingPageSeven({ onBack }: LandingPageSevenProps) {
 
           <a
             href="tel:01700000000"
-            className="bg-[#5b1126] hover:bg-[#460d1e] text-white text-xs font-bold px-5 py-2 rounded-full transition-colors whitespace-nowrap"
+            className="bg-[#5b1126] hover:bg-[#460d1e] text-white text-xs font-bold px-5 py-2 rounded-none transition-colors whitespace-nowrap"
           >
             Contact us
           </a>
@@ -90,7 +90,7 @@ export default function LandingPageSeven({ onBack }: LandingPageSevenProps) {
             <button
               type="button"
               onClick={scrollToOrderForm}
-              className="mt-6 bg-[#e11d2e] hover:bg-[#c81827] border-2 border-white/90 text-white font-bold text-sm sm:text-base px-8 py-2.5 rounded-full shadow-md transition-all cursor-pointer min-h-[42px] whitespace-nowrap"
+              className="font-headline mt-6 bg-[#e11d2e] hover:bg-[#c81827] border-2 border-white/90 text-white font-bold text-sm sm:text-base px-8 py-2.5 rounded-none shadow-md transition-all cursor-pointer min-h-[42px] whitespace-nowrap"
             >
               অর্ডার করুন
             </button>
@@ -153,7 +153,7 @@ export default function LandingPageSeven({ onBack }: LandingPageSevenProps) {
               <button
                 type="button"
                 onClick={scrollToOrderForm}
-                className="mt-6 w-full sm:w-auto sm:min-w-[200px] bg-[#e11d2e] hover:bg-[#c81827] border border-[#1a1a1a] text-white font-bold text-sm px-8 py-2.5 rounded-full shadow-xs transition-all cursor-pointer min-h-[42px]"
+                className="font-headline mt-6 w-full sm:w-auto sm:min-w-[200px] bg-[#e11d2e] hover:bg-[#c81827] border border-[#1a1a1a] text-white font-bold text-sm px-8 py-2.5 rounded-none shadow-xs transition-all cursor-pointer min-h-[42px]"
               >
                 অর্ডার করুন
               </button>
@@ -221,7 +221,7 @@ export default function LandingPageSeven({ onBack }: LandingPageSevenProps) {
             </h2>
             <a
               href="tel:01700000000"
-              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-[#5b1126] font-bold text-sm px-8 py-2.5 rounded-full transition-colors min-h-[40px]"
+              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-[#5b1126] font-bold text-sm px-8 py-2.5 rounded-none transition-colors min-h-[40px]"
             >
               <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>ফোন করুন</span>

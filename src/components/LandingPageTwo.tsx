@@ -48,7 +48,7 @@ function RedOrderButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="bg-[#e60012] hover:bg-[#c80010] active:scale-[0.98] text-white font-bold text-sm sm:text-base px-8 py-2.5 rounded-[3px] shadow-xs transition-all cursor-pointer whitespace-nowrap min-h-[42px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007a00]"
+      className="font-headline bg-[#e60012] hover:bg-[#c80010] active:scale-[0.98] text-white font-bold text-sm sm:text-base px-8 py-2.5 rounded-none shadow-xs transition-all cursor-pointer whitespace-nowrap min-h-[42px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007a00]"
     >
       অর্ডার করতে চাই
     </button>
@@ -288,7 +288,7 @@ export default function LandingPageTwo({ onBack }: LandingPageTwoProps) {
             <button
               type="button"
               onClick={() => setSelectedRice('aman')}
-              className={`w-full py-2.5 px-4 rounded-[2px] font-bold text-base sm:text-[19px] transition-colors cursor-pointer ${
+              className={`w-full py-2.5 px-4 rounded-none font-bold text-base sm:text-[19px] transition-colors cursor-pointer ${
                 selectedRice === 'aman'
                   ? 'bg-[#007a00] text-white'
                   : 'bg-[#0a6b0a] text-white/90 hover:bg-[#007a00]'
@@ -299,7 +299,7 @@ export default function LandingPageTwo({ onBack }: LandingPageTwoProps) {
             <button
               type="button"
               onClick={() => setSelectedRice('aush')}
-              className={`w-full py-2.5 px-4 rounded-[2px] font-bold text-base sm:text-[19px] transition-colors cursor-pointer ${
+              className={`w-full py-2.5 px-4 rounded-none font-bold text-base sm:text-[19px] transition-colors cursor-pointer ${
                 selectedRice === 'aush'
                   ? 'bg-[#007a00] text-white'
                   : 'bg-[#0a6b0a] text-white/90 hover:bg-[#007a00]'

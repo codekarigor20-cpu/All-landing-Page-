@@ -36,9 +36,9 @@ function OrangeOrderBtn({
     <button
       type="button"
       onClick={onClick}
-      className={`${
+      className={`font-headline ${
         fullWidth ? 'w-full' : 'px-8'
-      } bg-[#ff5a00] hover:bg-[#e64f00] active:scale-[0.99] text-white font-bold text-sm sm:text-[15px] py-2.5 rounded-[3px] shadow-xs transition-all cursor-pointer min-h-[42px] whitespace-nowrap`}
+      } bg-[#ff5a00] hover:bg-[#e64f00] active:scale-[0.99] text-white font-bold text-sm sm:text-[15px] py-2.5 rounded-none shadow-xs transition-all cursor-pointer min-h-[42px] whitespace-nowrap`}
     >
       অর্ডার করতে চাই
     </button>
@@ -229,7 +229,7 @@ export default function LandingPageSix({ onBack }: LandingPageSixProps) {
           </h2>
           <a
             href="tel:01700000000"
-            className="inline-flex items-center justify-center gap-2 bg-[#ff5a00] hover:bg-[#e64f00] text-white font-bold text-sm px-6 py-2.5 rounded-[3px] shadow-xs transition-colors min-h-[40px]"
+            className="inline-flex items-center justify-center gap-2 bg-[#ff5a00] hover:bg-[#e64f00] text-white font-bold text-sm px-6 py-2.5 rounded-none shadow-xs transition-colors min-h-[40px]"
           >
             <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span className="tabular-nums">01700000000</span>

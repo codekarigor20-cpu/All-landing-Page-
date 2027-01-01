@@ -24,7 +24,7 @@ function OrderCtaButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="bg-[#ffc400] hover:bg-[#eab308] active:scale-[0.98] text-[#1a1a1a] font-bold text-base sm:text-[17px] px-10 py-3 rounded-[3px] shadow-xs transition-all cursor-pointer whitespace-nowrap min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#374144]"
+      className="font-headline bg-[#ffc400] hover:bg-[#eab308] active:scale-[0.98] text-[#1a1a1a] font-bold text-base sm:text-[17px] px-10 py-3 rounded-none shadow-xs transition-all cursor-pointer whitespace-nowrap min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#374144]"
     >
       অর্ডার করতে চাই
     </button>

@@ -1,14 +1,23 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Lock, Minus, Plus, AlertCircle } from 'lucide-react';
 
+export interface OrderFormThreePackage {
+  id: string;
+  label: string;
+  price: number;
+  regularPrice?: number;
+  badge?: string;
+}
+
 interface OrderFormThreeProps {
   productName?: string;
   productPrice?: number;
   productImage?: string;
-  variant?: 'green' | 'blue' | 'freshGreen' | 'maroon';
+  variant?: 'green' | 'blue' | 'freshGreen' | 'maroon' | 'navy' | 'royalTeal' | 'royalNavy' | 'techOrange' | 'cobaltSecurity' | 'royalViolet';
   sectionId?: string;
   showHeader?: boolean;
   headerTitle?: string;
+  packages?: OrderFormThreePackage[];
 }
 
 type ShippingId = 'inside_dhaka' | 'outside_dhaka';
@@ -121,6 +130,7 @@ export default function OrderFormThree({
   sectionId = 'order-form-2',
   showHeader = true,
   headerTitle = 'অর্ডার করতে নিচের ফর্মটি পূরণ করুন',
+  packages,
 }: OrderFormThreeProps) {
   const themeMap = {
     green: {
@@ -175,6 +185,84 @@ export default function OrderFormThree({
       headerBg: 'bg-white border-b border-[#5b1126]/15',
       headerText: 'text-[#5b1126]',
     },
+    navy: {
+      accentBtn: 'bg-[#0f172a] hover:bg-[#1e293b] focus-visible:outline-[#0f172a]',
+      accentText: 'text-[#b45309]',
+      accentRadio: 'accent-[#0f172a]',
+      accentFocus: 'focus-visible:border-[#0f172a] focus-visible:ring-[#0f172a]/15',
+      accentInputFocus: 'focus-visible:border-[#0f172a]',
+      selectedRowBg: 'bg-[#f1f5f9]',
+      noteBg: 'bg-[#f8fafc]',
+      outerBg: 'bg-[#f1f5f9]',
+      cardBorder: 'border border-[#0f172a]/35 rounded-[4px] shadow-[0_8px_24px_rgba(15,23,42,0.08)]',
+      headerBg: 'bg-[#0f172a]',
+      headerText: 'text-[#fbbf24]',
+    },
+    royalTeal: {
+      accentBtn: 'bg-[#0b3b36] hover:bg-[#082c28] focus-visible:outline-[#0b3b36]',
+      accentText: 'text-[#0b3b36]',
+      accentRadio: 'accent-[#0b3b36]',
+      accentFocus: 'focus-visible:border-[#0b3b36] focus-visible:ring-[#0b3b36]/15',
+      accentInputFocus: 'focus-visible:border-[#0b3b36]',
+      selectedRowBg: 'bg-[#f0f7f6]',
+      noteBg: 'bg-[#f3f8f7]',
+      outerBg: 'bg-[#f2f5f4]',
+      cardBorder: 'border-2 border-[#0b3b36] rounded-[4px] shadow-[0_8px_24px_rgba(11,59,54,0.10)]',
+      headerBg: 'bg-[#0b3b36]',
+      headerText: 'text-[#ffd200]',
+    },
+    royalNavy: {
+      accentBtn: 'bg-[#dc2626] hover:bg-[#b91c1c] focus-visible:outline-[#0a1a38]',
+      accentText: 'text-[#0a1a38]',
+      accentRadio: 'accent-[#0a1a38]',
+      accentFocus: 'focus-visible:border-[#0a1a38] focus-visible:ring-[#0a1a38]/15',
+      accentInputFocus: 'focus-visible:border-[#0a1a38]',
+      selectedRowBg: 'bg-[#f1f5f9]',
+      noteBg: 'bg-[#f8fafc]',
+      outerBg: 'bg-[#f3f5f9]',
+      cardBorder: 'border-2 border-[#0a1a38] rounded-[4px] shadow-[0_10px_28px_rgba(10,26,56,0.12)]',
+      headerBg: 'bg-[#0a1a38]',
+      headerText: 'text-[#ffd200]',
+    },
+    techOrange: {
+      accentBtn: 'bg-[#ff5722] hover:bg-[#e64a19] focus-visible:outline-[#ff5722]',
+      accentText: 'text-[#e64a19]',
+      accentRadio: 'accent-[#ff5722]',
+      accentFocus: 'focus-visible:border-[#ff5722] focus-visible:ring-[#ff5722]/15',
+      accentInputFocus: 'focus-visible:border-[#ff5722]',
+      selectedRowBg: 'bg-[#fff5f2]',
+      noteBg: 'bg-[#fff7f4]',
+      outerBg: 'bg-[#f4f4f5]',
+      cardBorder: 'border-2 border-[#111827] rounded-[4px] shadow-[0_10px_28px_rgba(0,0,0,0.12)]',
+      headerBg: 'bg-[#111827]',
+      headerText: 'text-[#ff7043]',
+    },
+    cobaltSecurity: {
+      accentBtn: 'bg-[#0c2854] hover:bg-[#081d3f] focus-visible:outline-[#0c2854]',
+      accentText: 'text-[#0c2854]',
+      accentRadio: 'accent-[#0284c7]',
+      accentFocus: 'focus-visible:border-[#0284c7] focus-visible:ring-[#0284c7]/15',
+      accentInputFocus: 'focus-visible:border-[#0284c7]',
+      selectedRowBg: 'bg-[#f0f7ff]',
+      noteBg: 'bg-[#f3f8ff]',
+      outerBg: 'bg-[#f1f5f9]',
+      cardBorder: 'border-2 border-[#0c2854] rounded-[4px] shadow-[0_10px_26px_rgba(12,40,84,0.10)]',
+      headerBg: 'bg-[#0c2854]',
+      headerText: 'text-white',
+    },
+    royalViolet: {
+      accentBtn: 'bg-[#6d28d9] hover:bg-[#5b21b6] focus-visible:outline-[#6d28d9]',
+      accentText: 'text-[#6d28d9]',
+      accentRadio: 'accent-[#6d28d9]',
+      accentFocus: 'focus-visible:border-[#6d28d9] focus-visible:ring-[#6d28d9]/15',
+      accentInputFocus: 'focus-visible:border-[#6d28d9]',
+      selectedRowBg: 'bg-[#f5f3ff]',
+      noteBg: 'bg-[#f5f3ff]',
+      outerBg: 'bg-[#f5f3ff]',
+      cardBorder: 'border-2 border-[#6d28d9]/60 rounded-[6px] shadow-[0_10px_26px_rgba(109,40,217,0.10)]',
+      headerBg: 'bg-[#5b21b6]',
+      headerText: 'text-white',
+    },
   };
   const {
     accentBtn,
@@ -203,13 +291,21 @@ export default function OrderFormThree({
   const [showPrivacyNote, setShowPrivacyNote] = useState<boolean>(false);
   const [imageError, setImageError] = useState<boolean>(false);
   const [submittedOrder, setSubmittedOrder] = useState<SubmittedOrder | null>(null);
+  const [selectedPkgId, setSelectedPkgId] = useState<string>(packages?.[0]?.id ?? '');
+
+  const activePackage =
+    packages && packages.length > 0
+      ? packages.find((p) => p.id === selectedPkgId) ?? packages[0]
+      : null;
+  const activeProductName = activePackage ? activePackage.label : productName;
+  const activeUnitPrice = activePackage ? activePackage.price : productPrice;
 
   const selectedShipping =
     SHIPPING_OPTIONS.find((opt) => opt.id === shippingId) ?? SHIPPING_OPTIONS[0];
   const selectedPayment =
     PAYMENT_OPTIONS.find((opt) => opt.id === paymentId) ?? PAYMENT_OPTIONS[0];
 
-  const subtotal = productPrice * quantity;
+  const subtotal = activeUnitPrice * quantity;
   const total = subtotal + selectedShipping.cost;
 
   const handleFieldChange = (field: keyof FormValues, value: string) => {
@@ -282,6 +378,9 @@ export default function OrderFormThree({
     setShippingId('inside_dhaka');
     setPaymentId('cod');
     setErrors({});
+    if (packages && packages.length > 0) {
+      setSelectedPkgId(packages[0].id);
+    }
   };
 
   return (
@@ -295,7 +394,7 @@ export default function OrderFormThree({
       >
         {showHeader && (
           <div className={`w-full ${headerBg} px-4 py-3 sm:py-3.5 text-center`}>
-            <h2 className={`font-bn text-[20px] sm:text-[26px] font-bold leading-snug ${headerText}`}>
+            <h2 className={`font-headline text-[20px] sm:text-[26px] font-bold leading-snug ${headerText}`}>
               {headerTitle}
             </h2>
           </div>
@@ -340,7 +439,7 @@ export default function OrderFormThree({
                 <div className="flex justify-between gap-4">
                   <dt className="text-[#525866]">Product</dt>
                   <dd className="text-[#111827] font-medium font-bn text-right">
-                    {productName}{' '}
+                    {activeProductName}{' '}
                     <span className="font-sans tabular-nums">
                       × {submittedOrder.quantity}
                     </span>
@@ -380,7 +479,7 @@ export default function OrderFormThree({
               <button
                 type="button"
                 onClick={handleNewOrder}
-                className={`mt-6 w-full sm:w-auto px-7 py-2.5 min-h-[44px] ${accentBtn} text-white text-[14px] font-semibold rounded-[4px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer whitespace-nowrap`}
+                className={`mt-6 w-full sm:w-auto px-7 py-2.5 min-h-[44px] ${accentBtn} text-white text-[14px] font-semibold rounded-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer whitespace-nowrap`}
               >
                 Place Another Order
               </button>
@@ -392,6 +491,52 @@ export default function OrderFormThree({
             noValidate
             className="p-5 sm:p-8 lg:px-10 lg:py-9"
           >
+            {packages && packages.length > 0 && (
+              <div className="mb-7 pb-6 border-b border-[#e5e7eb]">
+                <h3 className="font-bn text-[15px] font-bold text-[#111827] mb-3">
+                  প্যাকেজ বেছে নিন (কম্বো অফার)
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {packages.map((pkg) => {
+                    const isSelected = activePackage?.id === pkg.id;
+                    return (
+                      <button
+                        key={pkg.id}
+                        type="button"
+                        onClick={() => setSelectedPkgId(pkg.id)}
+                        className={`text-left p-3.5 rounded-none border-2 transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                          isSelected
+                            ? `${selectedRowBg} border-[#111827] shadow-xs`
+                            : 'bg-white border-[#e5e7eb] hover:border-[#9ca3af]'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          {pkg.badge && (
+                            <span className={`inline-block text-[11px] font-bold font-bn ${accentText} mb-0.5`}>
+                              {pkg.badge}
+                            </span>
+                          )}
+                          <p className="font-bn text-[14px] font-bold text-[#111827] leading-snug">
+                            {pkg.label}
+                          </p>
+                        </div>
+                        <div className="text-right shrink-0 tabular-nums">
+                          {pkg.regularPrice && (
+                            <span className="block text-[11px] text-[#6b7280] line-through">
+                              ৳{pkg.regularPrice}
+                            </span>
+                          )}
+                          <span className={`block text-[14.5px] font-bold ${accentText}`}>
+                            ৳{pkg.price}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 sm:grid-cols-[1.28fr_0.72fr] gap-8 sm:gap-9 lg:gap-10 items-start">
               {/* LEFT COLUMN on desktop, below Your order on mobile */}
               <div className="min-w-0 order-2 sm:order-1">
@@ -643,7 +788,7 @@ export default function OrderFormThree({
                   {/* Place Order CTA */}
                   <button
                     type="submit"
-                    className={`mt-3.5 w-full min-h-[46px] ${accentBtn} active:scale-[0.99] text-white text-[14px] font-semibold px-5 py-3 rounded-[4px] inline-flex items-center justify-center gap-2 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer whitespace-nowrap`}
+                    className={`mt-3.5 w-full min-h-[46px] ${accentBtn} active:scale-[0.99] text-white font-headline text-[15px] font-bold px-5 py-3 rounded-none inline-flex items-center justify-center gap-2 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer whitespace-nowrap`}
                   >
                     <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>
@@ -671,20 +816,20 @@ export default function OrderFormThree({
                         {!imageError ? (
                           <img
                             src={productImage}
-                            alt={productName}
+                            alt={activeProductName}
                             referrerPolicy="no-referrer"
                             onError={() => setImageError(true)}
                             className="w-full h-full object-cover"
                           />
                         ) : (
                           <div className="w-full h-full bg-[#e4eee0] flex items-center justify-center text-[10px] font-bn text-[#2f5d24] text-center leading-tight">
-                            লাল চাল
+                            পণ্য
                           </div>
                         )}
                       </div>
                       <div className="min-w-0">
                         <div className="font-bn text-[13px] font-medium text-[#1f2937] leading-snug truncate">
-                          {productName}
+                          {activeProductName}
                         </div>
                         <div className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-[#6b7280] tabular-nums">
                           <button
@@ -692,7 +837,7 @@ export default function OrderFormThree({
                             aria-label="Decrease quantity"
                             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                             disabled={quantity <= 1}
-                            className="w-4 h-4 inline-flex items-center justify-center rounded-[2px] border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f3f4f6] disabled:opacity-35 transition-colors cursor-pointer disabled:cursor-default"
+                            className="w-4 h-4 inline-flex items-center justify-center rounded-none border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f3f4f6] disabled:opacity-35 transition-colors cursor-pointer disabled:cursor-default"
                           >
                             <Minus className="w-2.5 h-2.5" aria-hidden="true" />
                           </button>
@@ -701,7 +846,7 @@ export default function OrderFormThree({
                             type="button"
                             aria-label="Increase quantity"
                             onClick={() => setQuantity((q) => Math.min(20, q + 1))}
-                            className="w-4 h-4 inline-flex items-center justify-center rounded-[2px] border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f3f4f6] transition-colors cursor-pointer"
+                            className="w-4 h-4 inline-flex items-center justify-center rounded-none border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f3f4f6] transition-colors cursor-pointer"
                           >
                             <Plus className="w-2.5 h-2.5" aria-hidden="true" />
                           </button>

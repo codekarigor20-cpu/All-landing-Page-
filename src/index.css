@@ -3,8 +3,10 @@
 @theme {
   --font-sans: "DM Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
   --font-bn: "Hind Siliguri", "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-hind: "Hind Siliguri", "DM Sans", system-ui, -apple-system, sans-serif;
   --font-bengali: "Hind Siliguri", system-ui, -apple-system, sans-serif;
-  --font-logo: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  --font-headline: "Anek Bangla", "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  --font-logo: "Plus Jakarta Sans", "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
   --color-canvas: #f7f7f7;
   --color-charcoal: #374144;
   --color-charcoal-deep: #2b3336;
@@ -34,11 +36,29 @@
     overflow-x: hidden;
   }
 
+  /* WordPress-style crisp display typography strictly on eye-catching headings & submit CTAs */
+  h1,
+  h2 {
+    font-family: var(--font-headline);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+
+  button[type="submit"] {
+    font-family: var(--font-headline);
+    letter-spacing: 0.01em;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
   }
+}
+
+.font-headline {
+  font-family: var(--font-headline);
+  font-optical-sizing: auto;
 }
 
 .font-logo {
